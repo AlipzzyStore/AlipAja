@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website AlipzzyOfficiaL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'dark-bg': '#0f172a',
+                        'dark-card-bg': '#1e293b',
+                        'dark-text': '#cbd5e1',
+                        'accent-tech': '#38bdf8',
+                        'accent-hover': '#0ea5e9',
+                        'light-bg': '#f1f5f9', 
+                        'light-card-bg': '#ffffff',
+                        'light-text': '#1f2937', 
+                        'light-accent-bg': '#bfdbfe', 
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--light-text);
+        }
+        .main-container {
+            background-color: var(--light-card-bg);
+        }
+        .product-card {
+            background-color: var(--light-accent-bg);
+        }
+        .footer-style {
+            background-color: #e5e7eb;
+        }
+        .btn-back {
+             @apply px-4 py-2 bg-gray-500 text-white font-semibold rounded-md shadow-md hover:bg-gray-600 transition duration-300;
+        }
+
+        html.dark body {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+        html.dark .main-container {
+            background-color: var(--dark-card-bg);
+        }
+        html.dark .product-card {
+            background-color: var(--dark-card-bg);
+            border: 1px solid var(--accent-tech);
+        }
+        html.dark .product-card:hover {
+            box-shadow: 0 0 15px var(--accent-tech);
+        }
+        html.dark .footer-style {
+            background-color: #0c1220;
+            color: #94a3b8;
+        }
+        html.dark .btn-back {
+            @apply bg-gray-600 hover:bg-gray-500 text-dark-text;
+        }
+
+        .text-accent-tech { color: var(--accent-tech); }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <button id="theme-toggle" onclick="toggleTheme()" 
+            class="fixed z-10 top-4 right-4 p-3 rounded-full bg-light-card-bg text-dark-text shadow-lg hover:shadow-xl dark:bg-dark-card-bg dark:text-accent-tech transition duration-300 focus:outline-none focus:ring-4 focus:ring-accent-tech/50"
+            aria-label="Toggle Dark Mode">
+        <i id="theme-icon" class="fas fa-sun text-xl"></i>
+    </button>
+    
+    <main class="flex-grow p-4 sm:p-8 flex items-center justify-center">
+        <div class="w-full max-w-4xl main-container shadow-2xl rounded-xl p-6 sm:p-10 transition-colors duration-300 relative">
+
+            <section id="splash-page" class="text-center transition-opacity duration-500">
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-accent-tech dark:text-accent-tech mb-8 animate-pulse">
+                    Hallo Welcome to Website AlipzzyOfficiaL
+                </h1>
+                <button onclick="goToMainPage()"
+                        class="px-8 py-3 bg-accent-tech text-dark-card-bg text-lg font-semibold rounded-full shadow-lg hover:bg-accent-hover transition duration-300 transform hover:scale-105 focus:outline-none focus:ring-4 focus:ring-accent-tech/50">
+                    Click Me 🗿
+                </button>
+            </section>
+
+            <section id="main-page" class="hidden transition-opacity duration-500">
+                <header class="border-b pb-4 mb-8 flex items-center justify-center flex-col sm:flex-row sm:justify-start border-gray-700 dark:border-gray-700">
+                    <img src="https://files.catbox.moe/r93qo2.jpg" 
+                         onerror="this.onerror=null;this.src='https://placehold.co/64x64/0f172a/38bdf8?text=Logo';"
+                         alt="Logo AlipzzyOfficiaL" 
+                         class="w-16 h-16 mr-0 sm:mr-4 mb-3 sm:mb-0 rounded-full border-2 border-accent-tech shadow-md">
+                    <h1 class="text-3xl sm:text-4xl font-bold text-dark-text dark:text-dark-text text-center sm:text-left">
+                        Website AlipzzyOfficiaL
+                    </h1>
+                </header>
+
+                <div id="product-cards-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <div onclick="goToProductPage('product1')"
+                         class="product-card p-5 rounded-xl shadow-lg transition cursor-pointer transform hover:scale-[1.02] text-center border-2 border-transparent">
+                        <p class="text-xl font-semibold text-dark-text">Developer</p>
+                    </div>
+
+                    <div onclick="goToProductPage('product2')"
+                         class="product-card p-5 rounded-xl shadow-lg transition cursor-pointer transform hover:scale-[1.02] text-center border-2 border-transparent">
+                        <p class="text-xl font-semibold text-dark-text">Customer Service (CS)</p>
+                    </div>
+
+                    <div onclick="goToProductPage('product3')"
+                         class="product-card p-5 rounded-xl shadow-lg transition cursor-pointer transform hover:scale-[1.02] text-center border-2 border-transparent">
+                        <p class="text-xl font-semibold text-dark-text">My Product</p>
+                    </div>
+                </div>
+
+                <div id="product1-page" class="product-page-detail p-6 bg-dark-bg dark:bg-dark-card-bg rounded-xl border border-accent-tech/50 shadow-inner transition-colors duration-300">
+                    <h3 class="text-3xl font-bold text-accent-tech mb-4 border-b pb-2 border-gray-700">Developer</h3>
+                    <p class="text-dark-text text-lg mb-6 p-4 bg-dark-card-bg dark:bg-dark-bg rounded-md shadow-md border border-gray-700 transition-colors duration-300">
+                        Hello, I would like to introduce the developer of this website,AlipzzyOfficial. Thank you for visiting.
+                    </p>
+                    <button onclick="goToMainGrid()" class="btn-back">
+                        <span class="mr-1">←</span> Kembali
+                    </button>
+                </div>
+
+                <div id="product2-page" class="product-page-detail p-6 bg-dark-bg dark:bg-dark-card-bg rounded-xl border border-accent-tech/50 shadow-inner transition-colors duration-300">
+                    <h3 class="text-3xl font-bold text-accent-tech mb-4 border-b pb-2 border-gray-700">Customer Service (CS)</h3>
+                    <p class="text-lg text-dark-text mb-6">Hubungi kami melalui:</p>
+                    <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                        <!-- WhatsApp Link -->
+                        <a href="https://wa.me/628979717325" target="_blank"
+                           class="flex items-center space-x-3 p-4 bg-green-600 text-white rounded-lg shadow-xl hover:bg-green-700 transition transform hover:scale-105">
+                            <img src="https://files.catbox.moe/fq8aia.jpg" onerror="this.onerror=null;this.src='https://placehold.co/40x40/059669/ffffff?text=WA';" alt="Logo WhatsApp" class="w-10 h-10 rounded-full">
+                            <span class="font-semibold"></span>
+                        </a>
+                        <!-- Telegram Link -->
+                        <a href="https://t.me/AlipzzyOfficiaL" target="_blank"
+                           class="flex items-center space-x-3 p-4 bg-blue-600 text-white rounded-lg shadow-xl hover:bg-blue-700 transition transform hover:scale-105">
+                            <img src="https://files.catbox.moe/azurbc.jpg" onerror="this.onerror=null;this.src='https://placehold.co/40x40/2563eb/ffffff?text=TG';" alt="Logo Telegram" class="w-10 h-10 rounded-full">
+                            <span class="font-semibold"></span>
+                        </a>
+                    </div>
+                    <button onclick="goToMainGrid()" class="btn-back mt-6">
+                        <span class="mr-1">←</span> Kembali
+                    </button>
+                </div>
+
+                <div id="product3-page" class="product-page-detail p-6 bg-dark-bg dark:bg-dark-card-bg rounded-xl border border-accent-tech/50 shadow-inner transition-colors duration-300">
+                    <h3 class="text-3xl font-bold text-accent-tech mb-4 border-b pb-2 border-gray-700">My Product</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 border-l-4 border-accent-tech bg-dark-card-bg dark:bg-dark-bg rounded-md shadow-lg transition-colors duration-300 border-gray-700">
+                            <p class="font-semibold text-lg text-accent-tech">Jasa Bikin Website</p>
+                            <p class="text-dark-text text-sm">Membangun website profesional, responsif, dan SEO-friendly sesuai kebutuhan bisnis atau personal Anda.</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-accent-tech bg-dark-card-bg dark:bg-dark-bg rounded-md shadow-lg transition-colors duration-300 border-gray-700">
+                            <p class="font-semibold text-lg text-accent-tech">Jasa Bikin Script Bot WhatsApp</p>
+                            <p class="text-dark-text text-sm">Pembuatan bot otomatis untuk WhatsApp, melayani balasan cepat, notifikasi, atau fitur interaktif lainnya.</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-accent-tech bg-dark-card-bg dark:bg-dark-bg rounded-md shadow-lg transition-colors duration-300 border-gray-700">
+                            <p class="font-semibold text-lg text-accent-tech">Jasa Bikin Script Bot Telegram</p>
+                            <p class="text-dark-text text-sm">Mengembangkan bot Telegram untuk manajemen grup, notifikasi otomatis, Script Bug atau alat bantu spesifik.</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-accent-tech bg-dark-card-bg dark:bg-dark-bg rounded-md shadow-lg transition-colors duration-300 border-gray-700">
+                            <p class="font-semibold text-lg text-accent-tech">Jasa Bikin Script Bot Osint Via Telegram</p>
+                            <p class="text-dark-text text-sm">Layanan pembuatan alat investigasi sumber terbuka (OSINT) yang dioperasikan langsung melalui Telegram untuk pengumpulan data etis.</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-accent-tech bg-dark-card-bg dark:bg-dark-bg rounded-md shadow-lg transition-colors duration-300 border-gray-700">
+                            <p class="font-semibold text-lg text-accent-tech">Jasa Bikin Tools DdoS Via Termux</p>
+                            <p class="text-dark-text text-sm">Pembuatan alat serangan DDoS untuk pengujian keamanan jaringan (pentesting) via Termux. (Penggunaan hanya untuk tujuan edukasi dan legal).</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-accent-tech bg-dark-card-bg dark:bg-dark-bg rounded-md shadow-lg transition-colors duration-300 border-gray-700">
+                            <p class="font-semibold text-lg text-accent-tech">Jasa Bikin Script DdoS Via Telegram/WhatsApp</p>
+                            <p class="text-dark-text text-sm">Pengembangan script untuk pengujian beban jaringan/DoS yang dapat dikendalikan melalui Telegram atau WhatsApp. (Penggunaan hanya untuk tujuan edukasi dan legal).</p>
+                        </div>
+                        <div class="p-4 border-l-4 border-accent-tech bg-dark-card-bg dark:bg-dark-bg rounded-md shadow-lg transition-colors duration-300 border-gray-700">
+                            <p class="font-semibold text-lg text-accent-tech">Jasa Enkripsi File JavaScript Super Hard + Protection + Anti Bypass</p>
+                            <p class="text-dark-text text-sm">Layanan enkripsi kode JavaScript tingkat tinggi dengan perlindungan ganda dan mekanisme anti-bypass untuk mengamankan kekayaan intelektual Anda.</p>
+                        </div>
+                    </div>
+                    <button onclick="goToMainGrid()" class="btn-back mt-6">
+                        <span class="mr-1">←</span> Kembali
+                    </button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="p-4 text-center text-sm text-gray-500 footer-style dark:text-gray-400 transition-colors duration-300">
+        ©AlipzzyOfficiaL 2025
+    </footer>
+
+    <script>
+        const PRODUCT_PAGES = ['product1-page', 'product2-page', 'product3-page'];
+
+        function setTheme(theme) {
+            const html = document.documentElement;
+            const icon = document.getElementById('theme-icon');
+            
+            if (theme === 'dark') {
+                html.classList.add('dark');
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+                localStorage.setItem('theme', 'dark');
+            } else {
+                html.classList.remove('dark');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function toggleTheme() {
+            if (document.documentElement.classList.contains('dark')) {
+                setTheme('light');
+            } else {
+                setTheme('dark');
+            }
+        }
+
+        function loadTheme() {
+            const storedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+            if (storedTheme) {
+                setTheme(storedTheme);
+            } else if (prefersDark || !storedTheme) {
+                setTheme('dark'); 
+            }
+        }
+
+
+        function goToMainPage() {
+            const splash = document.getElementById('splash-page');
+            const main = document.getElementById('main-page');
+
+            splash.style.opacity = '0';
+            setTimeout(() => {
+                splash.classList.add('hidden');
+                main.classList.remove('hidden');
+                main.style.opacity = '1';
+                goToMainGrid();
+            }, 500); 
+        }
+
+        function goToProductPage(productId) {
+            document.getElementById('product-cards-grid').classList.add('hidden');
+            
+            PRODUCT_PAGES.forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+
+            const detailPageId = productId + '-page';
+            const detailPage = document.getElementById(detailPageId);
+            if (detailPage) {
+                detailPage.style.display = 'block';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function goToMainGrid() {
+            PRODUCT_PAGES.forEach(id => {
+                document.getElementById(id).style.display = 'none';
+            });
+
+            document.getElementById('product-cards-grid').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = function() {
+            loadTheme();
+            document.getElementById('main-page').classList.add('hidden');
+            document.getElementById('splash-page').style.opacity = '1';
+        };
+
+    </script>
+</body>
+  </html>
